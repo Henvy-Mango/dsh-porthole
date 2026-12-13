@@ -2,6 +2,11 @@
 
 本文件记录 dsh-porthole 的版本变更。
 
+## v1.6.1 - 2026-12-14
+
+- **修复 DSH 0.3.x 下 CPU 占满**：`host-authentication-token` 在 DSH 0.3 起会为每个不同的浏览器凭证 fingerprint 持久化一条 `device-credentials` 记录。旧实现每个 HTTP 请求都用毫秒级 `issuedAt` 重签 loopback cookie，导致每个请求都被当成新登录并重写 `.credentials.yaml`；YAML 解析在记录变大后呈 O(n²) 增长，最终占满一个 CPU 核心。
+- 现在同一个 `targetPort` 复用同一份已签发的 loopback cookie（相同值、相同 `expiresAt`），仅在临近 1 小时有效期或签名密钥变化时重签；同时缓存 `.credentials.yaml` 中的签名密钥读取。
+
 ## v1.6.0 - 2026-11-26
 
 - **ETag 再验证**。首页与缺少 ETag 的脚本、样式及静态媒体由代理补校验器。代理先取上游当前内容，内容一致时返回 `304`，沿用 DSH 的 gzip 响应。可用 `etagRevalidate: false` 关闭。
