@@ -2,6 +2,10 @@
 
 本文件记录 dsh-porthole 的版本变更。
 
+## v1.6.2 - 2026-12-27
+
+- **适配 DSH 0.4.0-rc.1 的 workspace v3 数据模型**：`Workspace.path` 已被移除，工作区目录改由 `defaultEnvironmentId` 指向的 environment 管理；`getWorkspaces()` 改从 `workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId)` 读取主目录，旧版 `ws.path` 仍兼容。
+
 ## v1.6.1 - 2026-12-14
 
 - **修复 DSH 0.3.x 下 CPU 占满**：`host-authentication-token` 在 DSH 0.3 起会为每个不同的浏览器凭证 fingerprint 持久化一条 `device-credentials` 记录。旧实现每个 HTTP 请求都用毫秒级 `issuedAt` 重签 loopback cookie，导致每个请求都被当成新登录并重写 `.credentials.yaml`；YAML 解析在记录变大后呈 O(n²) 增长，最终占满一个 CPU 核心。

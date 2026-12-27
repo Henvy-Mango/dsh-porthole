@@ -25,6 +25,21 @@ test('注册工作区后可列出，不创建未持久化的空会话', async ()
   assert.equal(added.sessionId, null);
 });
 
+test('DSH 0.4 工作区 v3：从 defaultEnvironmentId 的 environment 读取主目录', async () => {
+  const hostCtx = {
+    workspaceRegistry: {
+      list: () => [{ id: 'ws-v3', title: 'v3 工作区', defaultEnvironmentId: 'env-1', sessionIds: [] }],
+      environments: { mainDirectory: (id) => (id === 'env-1' ? '/tmp/v3-project' : undefined) },
+    },
+  };
+  const service = new BridgeLiteService({ dshPort: 1, hostCtx });
+  const list = await service.getWorkspaces();
+  assert.equal(list.length, 1);
+  assert.equal(list[0].id, 'ws-v3');
+  assert.equal(list[0].title, 'v3 工作区');
+  assert.equal(list[0].path, '/tmp/v3-project');
+});
+
 test('客户端构建可注册设置面板，显示访问地址、认证和工作区入口', async () => {
   const source = await readFile(new URL('../client/client.js', import.meta.url), 'utf8');
   let plugin;

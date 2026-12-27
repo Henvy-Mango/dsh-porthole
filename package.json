@@ -1,8 +1,8 @@
 {
   "name": "dsh-porthole",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "DSH 本机门户：反向代理 + 双密码门禁 + 静态资源 ETag 再验证 + 会话投影剥离 + 远程工作区管理，支持 nginx 子域名/二级目录，可绑定指定网卡。",
-  "releaseNotes": "【v1.6.1】修复 DSH 0.3.x 下 loopback cookie 每请求重签导致 host-authentication-token 持续写入 device-credentials、credentials YAML 反复全量解析而占满 CPU 的问题：按 targetPort 复用已签发的 cookie 与 expiresAt，并缓存凭据文件中的签名密钥。",
+  "releaseNotes": "【v1.6.2】适配 DSH 0.4.0-rc.1 的 workspace v3 数据模型：Workspace.path 已移除，getWorkspaces() 改从 workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId) 读取主目录。",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "main": "lib/index.js",
@@ -40,7 +40,8 @@
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.4.0-rc.1"
   },
   "license": "MIT",
   "dsh": {
